@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* Base styles that work with TailwindCSS dark mode */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Light mode (default) */
+:root {
+  /* Full color system */
+  /* Backgrounds */
+  --app-bg-primary: #ffffff;
+  /* bg-white */
+  --app-bg-secondary: #f9fafb;
+  /* bg-gray-50 */
+  --app-bg-accent: #f3f4f6;
+  /* bg-gray-100 */
+  /* Text */
+  --app-text-primary: #111827;
+  /* text-gray-900 */
+  --app-text-secondary: #374151;
+  /* text-gray-700 */
+  --app-text-muted: #6b7280;
+  /* text-gray-500 */
+  --app-text-inverse: #ffffff;
+  /* inverse on dark bg */
+  /* Borders / Dividers */
+  --app-border: #e5e7eb;
+  /* border-gray-200 */
+  --app-divider: #f3f4f6;
+  /* border-gray-100 */
+
+  /* Legacy aliases */
+  --app-bg: var(--app-bg-primary);
+  --app-text: var(--app-text-primary);
+  --background: var(--app-bg-primary);
+  --foreground: var(--app-text-primary);
+}
+
+/* Dark mode (overrides) */
+.dark {
+  /* Backgrounds */
+  --app-bg-primary: #0a0a0a;
+  /* ~bg-gray-950 */
+  --app-bg-secondary: #111827;
+  /* bg-gray-900 */
+  --app-bg-accent: #1f2937;
+  /* bg-gray-800 */
+  /* Text */
+  --app-text-primary: #fafafa;
+  /* text-gray-50 */
+  --app-text-secondary: #d1d5db;
+  /* text-gray-300 */
+  --app-text-muted: #9ca3af;
+  /* text-gray-400 */
+  --app-text-inverse: #000000;
+  /* inverse on light bg */
+  /* Borders / Dividers */
+  --app-border: #1f2937;
+  /* border-gray-800 */
+  --app-divider: #374151;
+  /* border-gray-700 */
+
+  /* Legacy aliases */
+  --app-bg: var(--app-bg-primary);
+  --app-text: var(--app-text-primary);
+  --background: var(--app-bg-primary);
+  --foreground: var(--app-text-primary);
+}
+
+/* Apply background and text colors to body and html */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--app-bg-primary);
+  color: var(--app-text-primary);
+}
+
+body {
+  background-color: var(--app-bg-primary);
+  color: var(--app-text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Helper utilities to opt-in anywhere */
+.bg-app {
+  background-color: var(--app-bg);
+}
+
+.text-app {
+  color: var(--app-text);
+}
+
+.bg-app-primary {
+  background-color: var(--app-bg-primary);
+}
+
+.bg-app-secondary {
+  background-color: var(--app-bg-secondary);
+}
+
+.bg-app-accent {
+  background-color: var(--app-bg-accent);
+}
+
+.text-app-primary {
+  color: var(--app-text-primary);
+}
+
+.text-app-secondary {
+  color: var(--app-text-secondary);
+}
+
+.text-app-muted {
+  color: var(--app-text-muted);
+}
+
+.text-app-inverse {
+  color: var(--app-text-inverse);
+}
+
+.surface-app {
+  background-color: var(--app-surface);
+}
+
+.border-app {
+  border-color: var(--app-border);
+}
+
+.divider-app {
+  border-color: var(--app-divider);
+}
+
+/* Hide scrollbar for webkit browsers */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
